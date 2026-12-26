@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SIGA-ME 360 | Painel Executivo</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://jsdelivr.net"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="sidebar-logo">
+        <svg width="36" height="36" viewBox="0 0 100 100" fill="none">
+          <rect width="100" height="100" rx="22" fill="#131E3A" stroke="#1E2D52" stroke-width="3"/>
+          <path d="M22 65C14 52 24 30 48 22C70 15 86 24 84 42C82 56 68 68 54 74" stroke="#10B981" stroke-width="6" stroke-linecap="round"/>
+          <path d="M58 66L50 76L62 79" stroke="#10B981" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M64 36H41C36 36 33 39 33 43C33 47 36 50 41 50H57C62 50 65 53 65 57C65 61 62 64 57 64H34" stroke="#00A8E8" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <div>
+          <div class="font-display" style="font-size:18px; font-weight:800;">
+            <span style="color:#00A8E8;">SIGAME</span> <span style="color:#10B981;">360</span>
+          </div>
+          <div style="font-size:10px; color:#94A3B8; letter-spacing:1px;">VERSÃO 1.0</div>
+        </div>
+      </div>
+
+      <div class="company-badge">
+        <div style="font-size:10px; color:#00A8E8; font-weight:700; text-transform:uppercase;">Unidade Ativa</div>
+        <div id="nome-unidade" style="font-size:13px; font-weight:700; color:#FFFFFF; margin-top:2px;">Operação Demonstração</div>
+        <div id="perfil-unidade" style="font-size:11px; color:#94A3B8; margin-top:2px;">Configuração Padrão</div>
+      </div>
+
+      <nav class="nav-list">
+        <button class="nav-item active" onclick="trocarAba('painel', this)"><span>Painel Executivo</span></button>
+        <button class="nav-item" onclick="trocarAba('diagnostico', this)"><span>Diagnóstico Operacional</span><span class="nav-badge">7</span></button>
+        <button class="nav-item" onclick="trocarAba('missoes', this)"><span>Missões e Incentivos</span><span class="nav-badge">1</span></button>
+        <button class="nav-item" onclick="trocarAba('apresentacao', this)"><span>Manifesto e Governança</span></button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div style="display:flex; align-items:center; gap:8px; color:#10B981; font-weight:600;"><span>●</span> Sistema Operacional Online</div>
+        <div style="margin-top:6px;"><a href="index.html" style="color:#94A3B8; text-decoration:none;">Encerrar Sessão</a></div>
+      </div>
+    </aside>
+
+    <div class="main-area">
+      <header class="topbar">
+        <div style="display:flex; align-items:center; gap:12px;">
+          <span style="font-size:12px; font-weight:600; color:#64748B;">Visão:</span>
+          <select id="seletor-visao" class="view-select">
+            <option value="Diretoria Executiva">Diretoria Executiva</option>
+            <option value="Gestão Operacional">Gestão Operacional</option>
+          </select>
+        </div>
+
+        <div class="topbar-actions">
+          <button class="btn-outline" onclick="abrirAjuda('Alertas Preditivos', 'Monitoramento automático de prazos de retorno, propostas sem resposta e metas diárias em risco.', 'Evita perda de receita por esquecimento operacional.', 'Diretoria e Gestores de Área.', 'Diariamente ao iniciar a jornada de trabalho.', 'Clique nos indicadores sinalizados em âmbar para acionar o plano de recuperação.')">
+            Alertas (3)
+          </button>
+          <button class="btn-primary" onclick="document.getElementById('drawer-siga').classList.add('open')">
+            Assistente Estratégico O SIGA
+          </button>
+        </div>
+      </header>
+
+      <div class="content-wrap">
+        <section id="aba-painel">
+          <div class="page-header">
+            <h1 class="page-title">
+              Painel Executivo
+              <button class="help-icon" onclick="abrirAjuda('Painel Executivo', 'Visão consolidada dos indicadores financeiros, oportunidades em aberto e desempenho das equipes.', 'Elimina a necessidade de consultar relatórios extensos ou planilhas manuais.', 'Proprietários e Diretores.', 'Em tempo real durante toda a operação.', 'Clique em qualquer indicador numérico para abrir o detalhamento em janela sobreposta.')">?</button>
+            </h1>
+            <span style="font-size:12px; color:#64748B; font-weight:600;">Ciclo Mensal Vigente</span>
+          </div>
+
+          <div class="kpi-row">
+            <div class="kpi-box" onclick="abrirDetalheKPI('Faturamento Acumulado', 'R$ 92.000,00', 'Representa 80% da meta mensal estabelecida de R$ 115.000,00, com ritmo de crescimento compatível com o planejamento.')">
+              <div class="kpi-lbl"><span>Faturamento Acumulado</span><span style="color:#00A8E8;">↗</span></div>
+              <div id="val-fat" class="kpi-num tabular">R$ 92.000</div>
+              <div class="kpi-trend" style="color:#10B981;">80% da meta mensal</div>
+            </div>
+            <div class="kpi-box" onclick="abrirDetalheKPI('Oportunidades em Aberto', 'R$ 18.400,00', 'Composto por propostas comerciais pendentes há mais de 72 horas e clientes na janela de retorno preventivo.')">
+              <div class="kpi-lbl"><span>Oportunidades em Aberto</span><span style="color:#F59E0B;">!</span></div>
+              <div id="val-parado" class="kpi-num tabular" style="color:#F59E0B;">R$ 18.400</div>
+              <div class="kpi-trend" style="color:#64748B;">14 atendimentos elegíveis</div>
+            </div>
+            <div class="kpi-box" onclick="abrirDetalheKPI('Receita Recuperada (O SIGA)', 'R$ 0,00', 'Valor líquido efetivado exclusivamente por meio das missões operacionais aprovadas pela diretoria.')">
+              <div class="kpi-lbl"><span>Receita Recuperada</span><span style="color:#10B981;">✓</span></div>
+              <div id="val-rec" class="kpi-num tabular" style="color:#10B981;">R$ 0</div>
+              <div class="kpi-trend" style="color:#64748B;">Aguardando ativação de missão</div>
+            </div>
+            <div class="kpi-box" onclick="abrirDetalheKPI('Índice de Engajamento', '78%', 'Percentual de adesão da equipe operacional às metas diárias e padrões de atendimento estabelecidos.')">
+              <div class="kpi-lbl"><span>Engajamento Operacional</span><span style="color:#00A8E8;">%</span></div>
+              <div class="kpi-num tabular">78%</div>
+              <div class="kpi-trend" style="color:#10B981;">+6% frente ao ciclo anterior</div>
+            </div>
+          </div>
+
+          <div class="charts-grid">
+            <div class="card-white">
+              <div class="card-head">
+                <div class="card-title">
+                  Trajetória de Faturamento e Projeção (Eixos X / Y)
+                  <button class="help-icon" onclick="abrirAjuda('Gráfico de Trajetória', 'Comparação semanal entre o faturamento realizado e a meta projetada.', 'Permite identificar antecipadamente desvios de ritmo antes do encerramento do mês.', 'Diretoria Executiva.', 'Acompanhamento semanal.', 'Observe a inclinação da curva azul em relação à linha tracejada de meta.')">?</button>
+                </div>
+              </div>
+              <canvas id="chartLinha" height="130"></canvas>
+            </div>
+
+            <div class="card-white">
+              <div class="card-head">
+                <div class="card-title">
+                  Composição da Receita Mensal
+                  <button class="help-icon" onclick="abrirAjuda('Composição da Receita', 'Distribuição percentual entre receita efetivada, oportunidades em aberto e saldo a conquistar.', 'Facilita a visualização imediata de onde concentrar esforços comerciais.', 'Diretoria e Gestão.', 'Diariamente.', 'Passe o cursor sobre cada segmento para visualizar os valores absolutos.')">?</button>
+                </div>
+              </div>
+              <canvas id="chartRosca" height="175"></canvas>
+            </div>
+          </div>
+
+          <div class="card-white">
+            <div class="card-head">
+              <div class="card-title">Desempenho Comparativo por Frente Operacional (Meta vs. Realizado)</div>
+              <button class="btn-primary" onclick="document.getElementById('drawer-siga').classList.add('open')">Analisar Plano de Ação</button>
+            </div>
+            <canvas id="chartBarras" height="75"></canvas>
+          </div>
+        </section>
+        <section id="aba-diagnostico" style="display:none;">
+          <div class="page-header">
+            <h1 class="page-title">
+              Diagnóstico Operacional
+              <button class="help-icon" onclick="abrirAjuda('Diagnóstico Operacional', 'Questionário estruturado em sete perguntas objetivas para calibrar os indicadores da plataforma.', 'Adapta automaticamente os alertas e missões à realidade específica da empresa sem configurações complexas.', 'Proprietário ou Diretor.', 'Na implantação inicial ou revisão trimestral.', 'Selecione a resposta correspondente a cada questão e ratifique a recomendação técnica ao final.')">?</button>
+            </h1>
+            <span id="prog-diag" style="font-size:13px; font-weight:700; color:#00A8E8;">0 de 7 respondidas</span>
+          </div>
+
+          <div class="card-white" id="container-perguntas"></div>
+
+          <div id="box-devolutiva" class="card-white" style="display:none; margin-top:20px; border-left:5px solid #10B981;">
+            <h3 style="font-size:18px; font-weight:700; margin-bottom:10px;">Devolutiva Técnica e Configuração Recomendada</h3>
+            <p id="texto-devolutiva" class="text-justify" style="color:#334155; margin-bottom:18px;"></p>
+            <div style="display:flex; gap:12px;">
+              <button class="btn-green" onclick="ratificarDiagnostico()">Ratificar e Aplicar Configuração</button>
+              <button class="btn-outline" onclick="trocarAba('painel', document.querySelectorAll('.nav-item')[0])">Retornar ao Painel</button>
+            </div>
+          </div>
+        </section>
+
+        <section id="aba-missoes" style="display:none;">
+          <div class="page-header">
+            <h1 class="page-title">Missões Operacionais e Incentivos</h1>
+          </div>
+          <div class="card-white" style="border-left:5px solid #F59E0B;" id="card-missao-principal">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px;">
+              <div>
+                <span id="status-missao-lbl" style="font-size:11px; font-weight:700; color:#F59E0B; text-transform:uppercase;">Aguardando Aprovação da Diretoria</span>
+                <h3 style="font-size:17px; font-weight:700; margin-top:6px;">Campanha de Conversão de Orçamentos Pendentes e Retorno Preventivo</h3>
+                <p class="text-justify" style="color:#64748B; margin-top:6px; max-width:720px;">
+                  Bonificação variável de R$ 50,00 por atendimento convertido dentro do prazo estabelecido, custeada integralmente pela margem incremental gerada na operação, preservando a rentabilidade líquida da empresa.
+                </p>
+              </div>
+              <div style="display:flex; gap:10px;">
+                <button id="btn-aprovar-m" class="btn-primary" onclick="aprovarMissao()">Aprovar e Ativar Missão</button>
+                <button id="btn-exec-m" class="btn-outline" disabled onclick="registrarConversao()">Simular Entrega da Equipe</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="aba-apresentacao" style="display:none;">
+          <div class="page-header">
+            <h1 class="page-title">Manifesto Institucional e Governança</h1>
+          </div>
+          <div class="card-white">
+            <h2 style="font-size:20px; font-weight:700; margin-bottom:14px;">SIGA-ME 360: Arquitetura de Alta Performance Empresarial</h2>
+            <p class="text-justify" style="color:#334155; margin-bottom:16px;">
+              O SIGA-ME 360 — Sistema Inteligente de Gestão Automatizada com Monitoramento Estratégico, Maximização de Engajamento e Monetização Exponencial — foi concebido para eliminar a distância entre o planejamento estratégico da diretoria e a execução diária das equipes operacionais.
+            </p>
+            <p class="text-justify" style="color:#334155; margin-bottom:20px;">
+              Toda recomendação analítica gerada pelo assistente O SIGA obedece ao princípio rigoroso de governança humana: nenhuma campanha, alteração de meta ou incentivo financeiro é comunicado à equipe sem a autorização expressa do gestor responsável.
+            </p>
+            <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:16px; border-top:1px solid #E2E8F0; padding-top:20px;">
+              <div>
+                <h4 style="font-size:14px; font-weight:700; color:#00A8E8; margin-bottom:6px;">Monitoramento Estratégico</h4>
+                <p class="text-justify" style="font-size:13px; color:#64748B;">Leitura contínua dos indicadores financeiros e operacionais com identificação imediata de gargalos de receita.</p>
+              </div>
+              <div>
+                <h4 style="font-size:14px; font-weight:700; color:#10B981; margin-bottom:6px;">Maximização de Engajamento</h4>
+                <p class="text-justify" style="font-size:13px; color:#64748B;">Alinhamento transparente de metas de curto prazo com reconhecimento financeiro objetivo e ausência de medidas punitivas.</p>
+              </div>
+              <div>
+                <h4 style="font-size:14px; font-weight:700; color:#F59E0B; margin-bottom:6px;">Monetização Exponencial</h4>
+                <p class="text-justify" style="font-size:13px; color:#64748B;">Transformação sistemática de orçamentos pendentes e carteiras inativas em margem líquida recorrente.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <div id="modal-info" class="modal-backdrop">
+    <div class="modal-box">
+      <div class="modal-top">
+        <h3 id="modal-titulo" style="font-size:18px; font-weight:700;"></h3>
+        <button class="btn-close" onclick="document.getElementById('modal-info').classList.remove('open')">&times;</button>
+      </div>
+      <div id="modal-conteudo" class="text-justify" style="font-size:14px; color:#334155;"></div>
+    </div>
+  </div>
+
+  <div id="drawer-siga" class="drawer-backdrop">
+    <div class="drawer-panel">
+      <div class="drawer-head">
+        <div>
+          <div style="font-weight:700; font-size:15px;">O SIGA • Assistente Estratégico</div>
+          <div style="font-size:11px; color:#94A3B8;">Governança Ativa • Aguardando Decisão</div>
+        </div>
+        <button class="btn-close" style="color:#FFFFFF;" onclick="document.getElementById('drawer-siga').classList.remove('open')">&times;</button>
+      </div>
+      <div id="chat-box" class="drawer-body">
+        <div class="bubble-siga text-justify">
+          <strong>Análise Executiva Concluída:</strong> Identifiquei R$ 18.400,00 em oportunidades comerciais e retornos preventivos pendentes. Recomendo a ativação imediata da missão de conversão com bonificação variável de R$ 50,00 por fechamento, projetando recuperação líquida de R$ 6.440,00. Autoriza o disparo para a equipe?
+        </div>
+      </div>
+      <div style="padding:12px; background:#FFFFFF; border-top:1px solid #E2E8F0; display:flex; gap:8px; flex-wrap:wrap;">
+        <button class="btn-primary" style="font-size:12px; padding:8px 12px;" onclick="responderSiga('Autorizo o disparo da missão')">Autorizar Disparo</button>
+        <button class="btn-outline" style="font-size:12px; padding:8px 12px;" onclick="responderSiga('Simular impacto sem incentivo')">Simular Impacto</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

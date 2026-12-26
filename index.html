@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SIGA-ME 360 | Acesso Corporativo</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="login-grid">
+    <div class="login-left">
+      <div>
+        <div style="display:flex; align-items:center; gap:14px; margin-bottom:32px;">
+          <svg width="46" height="46" viewBox="0 0 100 100" fill="none">
+            <rect width="100" height="100" rx="22" fill="#131E3A" stroke="#1E2D52" stroke-width="3"/>
+            <path d="M22 65C14 52 24 30 48 22C70 15 86 24 84 42C82 56 68 68 54 74" stroke="#10B981" stroke-width="6" stroke-linecap="round"/>
+            <path d="M58 66L50 76L62 79" stroke="#10B981" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M64 36H41C36 36 33 39 33 43C33 47 36 50 41 50H57C62 50 65 53 65 57C65 61 62 64 57 64H34" stroke="#00A8E8" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <div>
+            <div class="font-display" style="font-size:24px; font-weight:800; letter-spacing:0.5px;">
+              <span style="color:#00A8E8;">SIGAME</span> <span style="color:#10B981;">360</span>
+            </div>
+            <div style="font-size:11px; color:#94A3B8; letter-spacing:1.2px; text-transform:uppercase;">Plataforma de Inteligência Operacional</div>
+          </div>
+        </div>
+
+        <h1 style="font-size:30px; font-weight:700; line-height:1.25; margin-bottom:18px;">
+          Gestão estratégica orientada por dados, engajamento e rentabilidade.
+        </h1>
+
+        <p class="text-justify" style="color:#CBD5E1; font-size:14px; margin-bottom:28px;">
+          O SIGA-ME 360 integra o monitoramento contínuo de indicadores financeiros, a mobilização produtiva das equipes e a recuperação ativa de oportunidades comerciais em uma única plataforma de governança empresarial.
+        </p>
+
+        <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:12px; border-top:1px solid #1E2D52; padding-top:24px;">
+          <div>
+            <div style="color:#00A8E8; font-weight:700; font-size:13px;">Monitoramento</div>
+            <div style="color:#94A3B8; font-size:12px; margin-top:4px;">Indicadores em tempo real e projeção de margem.</div>
+          </div>
+          <div>
+            <div style="color:#10B981; font-weight:700; font-size:13px;">Engajamento</div>
+            <div style="color:#94A3B8; font-size:12px; margin-top:4px;">Metas de curto prazo com incentivo transparente.</div>
+          </div>
+          <div>
+            <div style="color:#F59E0B; font-weight:700; font-size:13px;">Monetização</div>
+            <div style="color:#94A3B8; font-size:12px; margin-top:4px;">Conversão estruturada de receita retida.</div>
+          </div>
+        </div>
+      </div>
+
+      <div style="background:#131E3A; border:1px solid #1E2D52; border-radius:14px; padding:20px; margin-top:32px;">
+        <div style="font-size:13px; font-weight:700; color:#FFFFFF; margin-bottom:6px;">
+          Diagnóstico Rápido de Oportunidades Retidas
+        </div>
+        <p class="text-justify" style="font-size:12.5px; color:#94A3B8; margin-bottom:14px;">
+          Antes de acessar o ambiente completo, simule o potencial financeiro mensal recuperável a partir dos orçamentos e retornos pendentes da sua operação.
+        </p>
+        <button class="btn-outline" style="background:#0B132B; color:#00A8E8; border-color:#00A8E8;" onclick="document.getElementById('modal-sim').classList.add('open')">
+          Calcular Potencial da Minha Empresa
+        </button>
+      </div>
+    </div>
+
+    <div class="login-right">
+      <div class="login-card">
+        <h2 style="font-size:22px; font-weight:700; color:#0F172A; margin-bottom:6px;">Acesso ao Sistema</h2>
+        <p style="font-size:13px; color:#64748B; margin-bottom:24px;">Insira suas credenciais corporativas para iniciar a sessão.</p>
+
+        <form onsubmit="entrarSistema(event)">
+          <div class="form-group">
+            <label class="form-label">Perfil de Acesso</label>
+            <select id="perfil-login" class="form-input">
+              <option value="Diretoria Executiva">Diretoria Executiva / Proprietário</option>
+              <option value="Gestão Operacional">Gestão Operacional / Administrativo</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">E-mail Corporativo</label>
+            <input type="email" class="form-input" value="diretoria@empresa.com.br" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Senha de Acesso</label>
+            <input type="password" class="form-input" value="••••••••••••" required />
+          </div>
+          <button type="submit" class="btn-primary" style="width:100%; padding:12px; font-size:14px; margin-top:6px;">
+            Entrar no Ambiente Executivo
+          </button>
+        </form>
+
+        <div style="margin-top:24px; padding-top:16px; border-top:1px solid #E2E8F0; text-align:center; font-size:12px; color:#64748B;">
+          Ambiente Protegido • Conformidade Integral com a LGPD
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="modal-sim" class="modal-backdrop">
+    <div class="modal-box">
+      <div class="modal-top">
+        <h3 style="font-size:18px; font-weight:700;">Calculadora de Receita Retida</h3>
+        <button class="btn-close" onclick="document.getElementById('modal-sim').classList.remove('open')">&times;</button>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Quantidade média de orçamentos ou retornos pendentes no mês</label>
+        <input id="sim-qtd" type="number" class="form-input" value="15" oninput="calcSim()" />
+      </div>
+      <div class="form-group">
+        <label class="form-label">Ticket médio por atendimento ou contrato (R$)</label>
+        <input id="sim-ticket" type="number" class="form-input" value="1800" oninput="calcSim()" />
+      </div>
+      <div style="background:#F8FAFC; border:1px solid #E2E8F0; border-radius:12px; padding:18px; margin-top:16px;">
+        <div style="font-size:12px; color:#64748B; font-weight:600;">POTENCIAL RECUPERÁVEL ESTIMADO (CONVERSÃO CONSERVADORA DE 35%)</div>
+        <div id="sim-res" class="tabular" style="font-size:28px; font-weight:800; color:#10B981; margin-top:6px;">R$ 9.450 / mês</div>
+        <p class="text-justify" style="font-size:12.5px; color:#64748B; margin-top:8px;">
+          Este montante representa receita já trabalhada pela sua equipe que permanece sem fechamento por ausência de acompanhamento estruturado.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function calcSim() {
+      const q = Number(document.getElementById('sim-qtd').value || 0);
+      const t = Number(document.getElementById('sim-ticket').value || 0);
+      const res = Math.round(q * t * 0.35);
+      document.getElementById('sim-res').innerText = res.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL', maximumFractionDigits: 0 }) + ' / mês';
+    }
+    function entrarSistema(e) {
+      e.preventDefault();
+      localStorage.setItem('sigame_perfil', document.getElementById('perfil-login').value);
+      window.location.href = 'app.html';
+    }
+  </script>
+</body>
+</html>
