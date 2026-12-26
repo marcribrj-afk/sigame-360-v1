@@ -11,12 +11,13 @@
   <div class="login-grid">
     <div class="login-left">
       <div>
-        <div style="margin-bottom:32px;">
-          <img src="logo-sigame.png" alt="SIGA-ME 360" style="height:140px; width:auto; object-fit:contain; display:block; margin-left:-24px; margin-bottom:-24px; margin-top:-20px;" />
-          <div style="font-size:11px; color:#94A3B8; letter-spacing:1.2px; text-transform:uppercase; margin-top:8px;">
+                <div style="margin-bottom:32px;">
+          <img id="logo-principal" src="logo-sigame.png" alt="SIGA-ME 360" style="height:54px; width:auto; display:block;" />
+          <div style="font-size:11px; color:#94A3B8; letter-spacing:1.2px; text-transform:uppercase; margin-top:10px;">
             Plataforma de Inteligência Operacional
           </div>
         </div>
+
 
         <h1 class="text-justify" style="font-size:28px; font-weight:700; line-height:1.3; margin-bottom:18px; text-align-last:left;">
           Gestão estratégica orientada por dados, engajamento e rentabilidade.
@@ -124,6 +125,35 @@
       localStorage.setItem('sigame_perfil', document.getElementById('perfil-login').value);
       window.location.href = 'app.html';
     }
-  </script>
+      window.addEventListener('load', () => {
+      const img = document.getElementById('logo-principal');
+      if (!img) return;
+      const c = document.createElement('canvas');
+      const ctx = c.getContext('2d');
+      c.width = img.naturalWidth;
+      c.height = img.naturalHeight;
+      ctx.drawImage(img, 0, 0);
+      const data = ctx.getImageData(0, 0, c.width, c.height).data;
+      let minX = c.width, minY = c.height, maxX = 0, maxY = 0;
+      for (let y = 0; y < c.height; y++) {
+        for (let x = 0; x < c.width; x++) {
+          const i = (y * c.width + x) * 4;
+          if (data[i] > 35 || data[i+1] > 45 || data[i+2] > 75) {
+            if (x < minX) minX = x;
+            if (x > maxX) maxX = x;
+            if (y < minY) minY = y;
+            if (y > maxY) maxY = y;
+          }
+        }
+      }
+      if (maxX > minX && maxY > minY) {
+        const w = maxX - minX + 1, h = maxY - minY + 1;
+        const out = document.createElement('canvas');
+        out.width = w; out.height = h;
+        out.getContext('2d').drawImage(c, minX, minY, w, h, 0, 0, w, h);
+        img.src = out.toDataURL();
+      }
+    });
+</script>
 </body>
 </html>
