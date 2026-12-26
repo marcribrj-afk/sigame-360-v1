@@ -101,7 +101,7 @@ function registrarConversao() {
   document.getElementById('val-parado').innerText = parado.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL', maximumFractionDigits: 0 });
   document.getElementById('val-rec').innerText = rec.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL', maximumFractionDigits: 0 });
   if (chartRosca) {
-    chartRosca.data.datasets[0].data = [fat, parado, Math.max(0, 115000 - fat)];
+    chartRosca.data.datasets[0].data = new Array(fat, parado, Math.max(0, 115000 - fat));
     chartRosca.update();
   }
 }
@@ -133,11 +133,11 @@ function renderGraficos() {
   chartLinha = new Chart(document.getElementById('chartLinha'), {
     type: 'line',
     data: {
-      labels: ['Semana 1', 'Semana 2', 'Semana 3', 'Semana 4 (Projeção)'],
-      datasets: [
-        { label: 'Faturamento Realizado (R$)', data:, borderColor: '#00A8E8', backgroundColor: 'rgba(0,168,232,0.1)', fill: true, tension: 0.35 },
-        { label: 'Meta Planejada (R$)', data:, borderColor: '#10B981', borderDash:, fill: false }
-      ]
+      labels: new Array('Semana 1', 'Semana 2', 'Semana 3', 'Semana 4 (Projeção)'),
+      datasets: new Array(
+        { label: 'Faturamento Realizado (R$)', data: new Array(28000, 59000, 92000, 118500), borderColor: '#00A8E8', backgroundColor: 'rgba(0,168,232,0.1)', fill: true, tension: 0.35 },
+        { label: 'Meta Planejada (R$)', data: new Array(28750, 57500, 86250, 115000), borderColor: '#10B981', borderDash: new Array(6, 6), fill: false }
+      )
     },
     options: { responsive: true, plugins: { legend: { position: 'bottom' } } }
   });
@@ -145,8 +145,8 @@ function renderGraficos() {
   chartRosca = new Chart(document.getElementById('chartRosca'), {
     type: 'doughnut',
     data: {
-      labels: ['Receita Efetivada', 'Oportunidades em Aberto', 'Saldo para Meta'],
-      datasets: [{ data:, backgroundColor: ['#00A8E8', '#F59E0B', '#E2E8F0'], borderWidth: 0 }]
+      labels: new Array('Receita Efetivada', 'Oportunidades em Aberto', 'Saldo para Meta'),
+      datasets: new Array({ data: new Array(92000, 18400, 4600), backgroundColor: new Array('#00A8E8', '#F59E0B', '#E2E8F0'), borderWidth: 0 })
     },
     options: { responsive: true, cutout: '68%', plugins: { legend: { position: 'bottom' } } }
   });
@@ -154,11 +154,11 @@ function renderGraficos() {
   chartBarras = new Chart(document.getElementById('chartBarras'), {
     type: 'bar',
     data: {
-      labels: ['Atendimento Comercial', 'Operação Técnica', 'Recorrência e Pós-Venda'],
-      datasets: [
-        { label: 'Meta (R$)', data:, backgroundColor: '#CBD5E1' },
-        { label: 'Realizado (R$)', data:, backgroundColor: '#0B132B' }
-      ]
+      labels: new Array('Atendimento Comercial', 'Operação Técnica', 'Recorrência e Pós-Venda'),
+      datasets: new Array(
+        { label: 'Meta (R$)', data: new Array(45000, 40000, 30000), backgroundColor: '#CBD5E1' },
+        { label: 'Realizado (R$)', data: new Array(38000, 34000, 20000), backgroundColor: '#0B132B' }
+      )
     },
     options: { responsive: true, plugins: { legend: { position: 'bottom' } } }
   });
