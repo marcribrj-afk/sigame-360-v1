@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>SIGA-ME 360 | Painel Executivo</title>
+  <link rel="icon" type="image/png" href="icone-sigame.png" />
   <link rel="stylesheet" href="styles.css" />
   <script src="https://jsdelivr.net"></script>
 </head>
@@ -11,18 +12,7 @@
   <div class="app-shell">
     <aside class="sidebar">
       <div class="sidebar-logo">
-        <svg width="36" height="36" viewBox="0 0 100 100" fill="none">
-          <rect width="100" height="100" rx="22" fill="#131E3A" stroke="#1E2D52" stroke-width="3"/>
-          <path d="M22 65C14 52 24 30 48 22C70 15 86 24 84 42C82 56 68 68 54 74" stroke="#10B981" stroke-width="6" stroke-linecap="round"/>
-          <path d="M58 66L50 76L62 79" stroke="#10B981" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
-          <path d="M64 36H41C36 36 33 39 33 43C33 47 36 50 41 50H57C62 50 65 53 65 57C65 61 62 64 57 64H34" stroke="#00A8E8" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
-        <div>
-          <div class="font-display" style="font-size:18px; font-weight:800;">
-            <span style="color:#00A8E8;">SIGAME</span> <span style="color:#10B981;">360</span>
-          </div>
-          <div style="font-size:10px; color:#94A3B8; letter-spacing:1px;">VERSÃO 1.0</div>
-        </div>
+        <img src="logo-sigame.png" alt="SIGA-ME 360" style="height:40px; width:auto; object-fit:contain; display:block;" />
       </div>
 
       <div class="company-badge">
@@ -58,8 +48,9 @@
           <button class="btn-outline" onclick="abrirAjuda('Alertas Preditivos', 'Monitoramento automático de prazos de retorno, propostas sem resposta e metas diárias em risco.', 'Evita perda de receita por esquecimento operacional.', 'Diretoria e Gestores de Área.', 'Diariamente ao iniciar a jornada de trabalho.', 'Clique nos indicadores sinalizados em âmbar para acionar o plano de recuperação.')">
             Alertas (3)
           </button>
-          <button class="btn-primary" onclick="document.getElementById('drawer-siga').classList.add('open')">
-            Assistente Estratégico O SIGA
+          <button class="btn-primary" style="display:flex; align-items:center; gap:8px;" onclick="document.getElementById('drawer-siga').classList.add('open')">
+            <img src="avatar-siga.png" alt="O SIGA" style="width:22px; height:22px; border-radius:50%; object-fit:cover;" />
+            <span>Assistente Estratégico O SIGA</span>
           </button>
         </div>
       </header>
@@ -127,6 +118,7 @@
             <canvas id="chartBarras" height="75"></canvas>
           </div>
         </section>
+
         <section id="aba-diagnostico" style="display:none;">
           <div class="page-header">
             <h1 class="page-title">
@@ -149,17 +141,14 @@
         </section>
 
         <section id="aba-missoes" style="display:none;">
-          <div class="page-header">
-            <h1 class="page-title">Missões Operacionais e Incentivos</h1>
-          </div>
+                  <section id="aba-missoes" style="display:none;">
+          <div class="page-header"><h1 class="page-title">Missões Operacionais e Incentivos</h1></div>
           <div class="card-white" style="border-left:5px solid #F59E0B;" id="card-missao-principal">
             <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px;">
               <div>
                 <span id="status-missao-lbl" style="font-size:11px; font-weight:700; color:#F59E0B; text-transform:uppercase;">Aguardando Aprovação da Diretoria</span>
                 <h3 style="font-size:17px; font-weight:700; margin-top:6px;">Campanha de Conversão de Orçamentos Pendentes e Retorno Preventivo</h3>
-                <p class="text-justify" style="color:#64748B; margin-top:6px; max-width:720px;">
-                  Bonificação variável de R$ 50,00 por atendimento convertido dentro do prazo estabelecido, custeada integralmente pela margem incremental gerada na operação, preservando a rentabilidade líquida da empresa.
-                </p>
+                <p class="text-justify" style="color:#64748B; margin-top:6px; max-width:720px;">Bonificação variável de R$ 50,00 por atendimento convertido dentro do prazo estabelecido, custeada integralmente pela margem incremental gerada na operação, preservando a rentabilidade líquida da empresa.</p>
               </div>
               <div style="display:flex; gap:10px;">
                 <button id="btn-aprovar-m" class="btn-primary" onclick="aprovarMissao()">Aprovar e Ativar Missão</button>
@@ -170,30 +159,15 @@
         </section>
 
         <section id="aba-apresentacao" style="display:none;">
-          <div class="page-header">
-            <h1 class="page-title">Manifesto Institucional e Governança</h1>
-          </div>
+          <div class="page-header"><h1 class="page-title">Manifesto Institucional e Governança</h1></div>
           <div class="card-white">
             <h2 style="font-size:20px; font-weight:700; margin-bottom:14px;">SIGA-ME 360: Arquitetura de Alta Performance Empresarial</h2>
-            <p class="text-justify" style="color:#334155; margin-bottom:16px;">
-              O SIGA-ME 360 — Sistema Inteligente de Gestão Automatizada com Monitoramento Estratégico, Maximização de Engajamento e Monetização Exponencial — foi concebido para eliminar a distância entre o planejamento estratégico da diretoria e a execução diária das equipes operacionais.
-            </p>
-            <p class="text-justify" style="color:#334155; margin-bottom:20px;">
-              Toda recomendação analítica gerada pelo assistente O SIGA obedece ao princípio rigoroso de governança humana: nenhuma campanha, alteração de meta ou incentivo financeiro é comunicado à equipe sem a autorização expressa do gestor responsável.
-            </p>
+            <p class="text-justify" style="color:#334155; margin-bottom:16px;">O SIGA-ME 360 — Sistema Inteligente de Gestão Automatizada com Monitoramento Estratégico, Maximização de Engajamento e Monetização Exponencial — foi concebido para eliminar a distância entre o planejamento estratégico da diretoria e a execução diária das equipes operacionais.</p>
+            <p class="text-justify" style="color:#334155; margin-bottom:20px;">Toda recomendação analítica gerada pelo assistente O SIGA obedece ao princípio rigoroso de governança humana: nenhuma campanha, alteração de meta ou incentivo financeiro é comunicado à equipe sem a autorização expressa do gestor responsável.</p>
             <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:16px; border-top:1px solid #E2E8F0; padding-top:20px;">
-              <div>
-                <h4 style="font-size:14px; font-weight:700; color:#00A8E8; margin-bottom:6px;">Monitoramento Estratégico</h4>
-                <p class="text-justify" style="font-size:13px; color:#64748B;">Leitura contínua dos indicadores financeiros e operacionais com identificação imediata de gargalos de receita.</p>
-              </div>
-              <div>
-                <h4 style="font-size:14px; font-weight:700; color:#10B981; margin-bottom:6px;">Maximização de Engajamento</h4>
-                <p class="text-justify" style="font-size:13px; color:#64748B;">Alinhamento transparente de metas de curto prazo com reconhecimento financeiro objetivo e ausência de medidas punitivas.</p>
-              </div>
-              <div>
-                <h4 style="font-size:14px; font-weight:700; color:#F59E0B; margin-bottom:6px;">Monetização Exponencial</h4>
-                <p class="text-justify" style="font-size:13px; color:#64748B;">Transformação sistemática de orçamentos pendentes e carteiras inativas em margem líquida recorrente.</p>
-              </div>
+              <div><h4 style="font-size:14px; font-weight:700; color:#00A8E8; margin-bottom:6px;">Monitoramento Estratégico</h4><p class="text-justify" style="font-size:13px; color:#64748B;">Leitura contínua dos indicadores financeiros e operacionais com identificação imediata de gargalos de receita.</p></div>
+              <div><h4 style="font-size:14px; font-weight:700; color:#10B981; margin-bottom:6px;">Maximização de Engajamento</h4><p class="text-justify" style="font-size:13px; color:#64748B;">Alinhamento transparente de metas de curto prazo com reconhecimento financeiro objetivo e ausência de medidas punitivas.</p></div>
+              <div><h4 style="font-size:14px; font-weight:700; color:#F59E0B; margin-bottom:6px;">Monetização Exponencial</h4><p class="text-justify" style="font-size:13px; color:#64748B;">Transformação sistemática de orçamentos pendentes e carteiras inativas em margem líquida recorrente.</p></div>
             </div>
           </div>
         </section>
@@ -201,29 +175,19 @@
     </div>
   </div>
 
-  <div id="modal-info" class="modal-backdrop">
-    <div class="modal-box">
-      <div class="modal-top">
-        <h3 id="modal-titulo" style="font-size:18px; font-weight:700;"></h3>
-        <button class="btn-close" onclick="document.getElementById('modal-info').classList.remove('open')">&times;</button>
-      </div>
-      <div id="modal-conteudo" class="text-justify" style="font-size:14px; color:#334155;"></div>
-    </div>
-  </div>
+  <div id="modal-info" class="modal-backdrop"><div class="modal-box"><div class="modal-top"><h3 id="modal-titulo" style="font-size:18px; font-weight:700;"></h3><button class="btn-close" onclick="document.getElementById('modal-info').classList.remove('open')">&times;</button></div><div id="modal-conteudo" class="text-justify" style="font-size:14px; color:#334155;"></div></div></div>
 
   <div id="drawer-siga" class="drawer-backdrop">
     <div class="drawer-panel">
       <div class="drawer-head">
-        <div>
-          <div style="font-weight:700; font-size:15px;">O SIGA • Assistente Estratégico</div>
-          <div style="font-size:11px; color:#94A3B8;">Governança Ativa • Aguardando Decisão</div>
+        <div style="display:flex; align-items:center; gap:10px;">
+          <img src="avatar-siga.png" alt="O SIGA" style="width:34px; height:34px; border-radius:50%; object-fit:cover; border:1.5px solid #00A8E8;" />
+          <div><div style="font-weight:700; font-size:15px;">O SIGA • Assistente Estratégico</div><div style="font-size:11px; color:#94A3B8;">Governança Ativa • Aguardando Decisão</div></div>
         </div>
         <button class="btn-close" style="color:#FFFFFF;" onclick="document.getElementById('drawer-siga').classList.remove('open')">&times;</button>
       </div>
       <div id="chat-box" class="drawer-body">
-        <div class="bubble-siga text-justify">
-          <strong>Análise Executiva Concluída:</strong> Identifiquei R$ 18.400,00 em oportunidades comerciais e retornos preventivos pendentes. Recomendo a ativação imediata da missão de conversão com bonificação variável de R$ 50,00 por fechamento, projetando recuperação líquida de R$ 6.440,00. Autoriza o disparo para a equipe?
-        </div>
+        <div class="bubble-siga text-justify"><strong>Análise Executiva Concluída:</strong> Identifiquei R$ 18.400,00 em oportunidades comerciais e retornos preventivos pendentes. Recomendo a ativação imediata da missão de conversão com bonificação variável de R$ 50,00 por fechamento, projetando recuperação líquida de R$ 6.440,00. Autoriza o disparo para a equipe?</div>
       </div>
       <div style="padding:12px; background:#FFFFFF; border-top:1px solid #E2E8F0; display:flex; gap:8px; flex-wrap:wrap;">
         <button class="btn-primary" style="font-size:12px; padding:8px 12px;" onclick="responderSiga('Autorizo o disparo da missão')">Autorizar Disparo</button>
@@ -235,3 +199,4 @@
   <script src="app.js"></script>
 </body>
 </html>
+
